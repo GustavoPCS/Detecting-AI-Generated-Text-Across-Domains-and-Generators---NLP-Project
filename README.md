@@ -108,3 +108,64 @@ Run the bounded Fast-DetectGPT feasibility check with the fixed `EleutherAI/gpt-
 python -m src.fast_detectgpt_pilot --precision fp16 --memory-check-only
 python -m src.fast_detectgpt_pilot --domain news --generator mistral-chat --split test --max-texts 32 --precision fp16
 ```
+
+### Fast-DetectGPT analytic results
+
+The completed experiment scores each unique held-out text once with
+`EleutherAI/gpt-neo-2.7B` (FP16 on a Tesla T4), then freezes a threshold chosen
+from the corresponding Mistral validation domain.  Although this is a
+zero-shot detector, `train_domain` in its result files denotes the validation
+domain used for threshold calibration, not model training.
+
+| Held-out condition | Macro-F1 (mean across cells) | AUROC | TPR | FPR |
+|---|---:|---:|---:|---:|
+| In-domain | 0.9975 | 1.0000 | 0.9949 | 0.0000 |
+| Generator shift (Mistral → Llama) | 0.9926 | 1.0000 | 0.9853 | 0.0000 |
+| Domain shift | 0.9941 | 1.0000 | 0.9881 | 0.0000 |
+| Combined shift | 0.9846 | 1.0000 | 0.9694 | 0.0000 |
+
+The generator-shift result contains four domain-specific evaluations; Reddit
+is the only non-perfect cell (macro-F1 0.9706; AUROC 0.9999).  Internal checks
+found no validation/test source overlap, and the independent 32-text pilot
+reproduced its corresponding full-run scores exactly.  These unusually high
+scores are therefore consistent with the saved experiment, but must not be
+overgeneralized: this is a single-checkpoint analytic variant that uses
+GPT-Neo-2.7B as both scoring and reference model, not the original
+two-model Fast-DetectGPT configuration.
+
+It has no training phase.  On the Tesla T4, loading took 188.8 s and 5.06 GiB;
+validation calibration scoring took 96,486 ms/1,000 texts and unique held-out
+test scoring took 115,282 ms/1,000 texts at 5.31 GiB peak memory.  Recreate
+the reporting from saved artifacts with:
+
+```bash
+python -m src.analyze_fast_detectgpt --input results/fast_detectgpt --out results/fast_detectgpt/reporting
+```
+
+### Three-seed neural threshold analysis
+
+The threshold analysis below fits each rule on validation predictions only.
+For RoBERTa, it fits and evaluates rules independently for seeds 42, 43, and
+44, then reports the mean and sample standard deviation across seed-level
+condition averages. Fast-DetectGPT is summarized separately because it is
+deterministic in this experiment.
+
+```bash
+python -m src.analyze_thresholds_multiseed \
+  --roberta-dir results/roberta_3seeds \
+  --fast-dir results/fast_detectgpt \
+  --out results/threshold_analysis_3seeds \
+  --expected-seeds 42 43 44
+```
+
+### Cost comparison
+
+Cost telemetry is summarized without pooling timing measurements from different
+GPU types: RoBERTa seed 42 used a Tesla T4, while seeds 43–44 used an NVIDIA
+L4. Fast-DetectGPT used a Tesla T4. The existing TF-IDF runtime files do not
+record processor or memory information, so their timing is retained but marked
+as not directly comparable with the GPU runs.
+
+```bash
+python -m src.analyze_cost_comparison --out results/cost_comparison
+```
