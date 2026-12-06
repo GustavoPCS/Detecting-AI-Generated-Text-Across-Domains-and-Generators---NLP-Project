@@ -104,3 +104,17 @@ Run the bounded Fast-DetectGPT feasibility check with the fixed `EleutherAI/gpt-
 python -m src.fast_detectgpt_pilot --precision fp16 --memory-check-only
 python -m src.fast_detectgpt_pilot --domain news --generator mistral-chat --split test --max-texts 32 --precision fp16
 ```
+
+### TF-IDF score distributions under domain shift
+
+Install Matplotlib 3.8 or later, then run:
+
+```bash
+python -m src.plot_threshold_shift
+```
+
+The LR and SVM figures compare held-out human and AI score distributions for
+Mistral-generated examples. Each row uses one training domain, a shared score
+axis, and its frozen validation threshold. The diagonal cell is the in-domain
+reference. Panel metrics are recomputed from the saved scores and checked against
+`results/tfidf/metrics.csv`. Use `--sources` to examine other training domains.
