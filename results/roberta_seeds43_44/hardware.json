@@ -1,0 +1,11 @@
+{
+  "recorded_at_utc": "2026-12-06T17:13:31.194786+00:00",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "python": "3.13.16",
+  "torch": "2.14.1+cu130",
+  "cuda_runtime": "13.0",
+  "cudnn": 92801,
+  "gpu_index": 0,
+  "gpu_name": "NVIDIA L4",
+  "gpu_total_memory_gib": 22.03
+}

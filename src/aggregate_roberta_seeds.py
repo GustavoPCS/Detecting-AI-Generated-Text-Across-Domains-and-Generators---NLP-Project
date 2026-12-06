@@ -33,7 +33,9 @@ def _read_and_validate(input_dirs: list[Path], filename: str) -> pd.DataFrame:
             raise FileNotFoundError(f"Missing {path}")
         frames.append(pd.read_csv(path))
     combined = pd.concat(frames, ignore_index=True)
-    keys = ["method", "train_domain", "train_generator", "domain", "generator", "split", "source_id"]
+    # A source document deliberately has both a human row and a paired machine
+    # row, so ``source_id`` is unique only in combination with the label.
+    keys = ["method", "train_domain", "train_generator", "domain", "generator", "split", "source_id", "label"]
     duplicates = combined.duplicated(keys, keep=False)
     if duplicates.any():
         raise ValueError(
