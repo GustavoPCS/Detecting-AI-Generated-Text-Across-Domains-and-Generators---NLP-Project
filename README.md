@@ -80,8 +80,12 @@ Fine-tune one RoBERTa-base detector per domain on G1 (Mistral Chat). This evalua
 # Initial one-seed results
 python -m src.finetune_roberta --seeds 42 --out results/roberta_seed42
 
-# Three-seed follow-up
-python -m src.finetune_roberta --seeds 42 43 44 --out results/roberta_3seeds
+# Three-seed follow-up. Keep seed 42's existing artifacts intact, then add
+# seeds 43 and 44 in a separate folder and consolidate the three runs.
+python -m src.finetune_roberta --seeds 43 44 --out results/roberta_seeds43_44
+python -m src.aggregate_roberta_seeds \
+  --input-dirs results/roberta_seed42 results/roberta_seeds43_44 \
+  --out results/roberta_3seeds --expected-seeds 42 43 44
 ```
 
 ### RoBERTa results and Google Colab
