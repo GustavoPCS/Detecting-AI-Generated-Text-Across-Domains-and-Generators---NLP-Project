@@ -169,3 +169,26 @@ as not directly comparable with the GPU runs.
 ```bash
 python -m src.analyze_cost_comparison --out results/cost_comparison
 ```
+
+### Final detector comparison
+
+Use the [final report](results/final_comparison/report.md) for the paper and
+the [comparison CSV](results/final_comparison/comparison.csv) to reproduce
+the figures. The aggregator checks matched source IDs and labels across
+every detector and RoBERTa seed, reproduces the validation thresholds and
+test point estimates, and reports human-subset overlap across generators.
+
+```bash
+python -m unittest discover -s tests -p test_consolidate_results.py
+python -m src.consolidate_results
+python -m pip install "matplotlib>=3.8"
+python -m src.plot_final_comparison
+```
+
+- [Macro-F1 and AUROC](results/final_comparison/performance_by_condition.png)
+- [Human false-positive rate and AI recall](results/final_comparison/errors_by_condition.png)
+- [TF-IDF threshold score distributions](results/tfidf_threshold_figures)
+- [Cost comparison and hardware caveats](results/cost_comparison/cost_comparison_note.md)
+
+The cross-detector figures are also available as vector PDFs in
+`results/final_comparison/` for the paper.
