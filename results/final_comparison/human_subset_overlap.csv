@@ -1,0 +1,5 @@
+domain,n_mistral_human,n_llama_human,n_shared_human
+abstracts,64,46,20
+news,138,134,122
+reddit,99,85,85
+reviews,108,87,71
