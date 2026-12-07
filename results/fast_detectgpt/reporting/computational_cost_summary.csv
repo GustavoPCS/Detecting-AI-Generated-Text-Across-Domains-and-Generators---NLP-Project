@@ -1,0 +1,5 @@
+component,n_texts,seconds,ms_per_1000_texts,peak_gpu_memory_gib,checkpoint,gpu_name
+model_load,0,188.795385463,,5.064035415649414,EleutherAI/gpt-neo-2.7B,Tesla T4
+training,0,0.0,,,EleutherAI/gpt-neo-2.7B,Tesla T4
+validation_calibration_scoring,786,75.83817649700018,96486.22963994934,5.310683250427246,EleutherAI/gpt-neo-2.7B,Tesla T4
+test_scoring_unique_conditions,1522,175.45873151900014,115281.68956570311,5.310683250427246,EleutherAI/gpt-neo-2.7B,Tesla T4

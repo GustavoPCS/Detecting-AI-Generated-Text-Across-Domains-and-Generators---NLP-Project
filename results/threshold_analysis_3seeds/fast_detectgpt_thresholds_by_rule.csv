@@ -1,0 +1,13 @@
+detector,method,train_domain,train_generator,rule,threshold
+Fast-DetectGPT,fast_detectgpt_analytic,abstracts,mistral-chat,max_f1,3.0203897953033447
+Fast-DetectGPT,fast_detectgpt_analytic,abstracts,mistral-chat,low_fpr_1pct,3.0203897953033447
+Fast-DetectGPT,fast_detectgpt_analytic,abstracts,mistral-chat,midpoint_median,2.524167861789465
+Fast-DetectGPT,fast_detectgpt_analytic,news,mistral-chat,max_f1,3.9816970825195312
+Fast-DetectGPT,fast_detectgpt_analytic,news,mistral-chat,low_fpr_1pct,2.5767428874969482
+Fast-DetectGPT,fast_detectgpt_analytic,news,mistral-chat,midpoint_median,3.540814086794853
+Fast-DetectGPT,fast_detectgpt_analytic,reddit,mistral-chat,max_f1,3.4561843872070312
+Fast-DetectGPT,fast_detectgpt_analytic,reddit,mistral-chat,low_fpr_1pct,3.4561843872070312
+Fast-DetectGPT,fast_detectgpt_analytic,reddit,mistral-chat,midpoint_median,2.9446186162531376
+Fast-DetectGPT,fast_detectgpt_analytic,reviews,mistral-chat,max_f1,3.5879859924316406
+Fast-DetectGPT,fast_detectgpt_analytic,reviews,mistral-chat,low_fpr_1pct,3.5879859924316406
+Fast-DetectGPT,fast_detectgpt_analytic,reviews,mistral-chat,midpoint_median,3.2730483263731003

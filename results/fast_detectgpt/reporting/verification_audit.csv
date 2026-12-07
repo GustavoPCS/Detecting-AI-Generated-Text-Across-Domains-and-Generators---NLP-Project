@@ -1,0 +1,2 @@
+validation_test_source_id_overlap,unique_test_text_rows_scored,test_prediction_rows_after_threshold_reuse,pilot_rows_reproduced_in_full_run,pilot_vs_full_max_abs_score_difference,minimum_class_separation_margin,configuration_note
+0,1522,6088,32,0.0,-0.14110660552978516,Single GPT-Neo checkpoint used as both scoring and reference model; analytic pilot variant.
